@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Бронирование столика</h2>
+
+    <!-- Вывод общих ошибок формы -->
+    {% if form.non_field_errors %}
+    <div class="alert alert-danger">
+        <h5>Пожалуйста, исправьте ошибки в форме:</h5>
+        <ul class="mb-0">
+            {% for error in form.non_field_errors %}
+            <li>{{ error }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+
+        <div class="row">
+            <!-- Поле столика -->
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.table.id_for_label }}" class="form-label">{{ form.table.label }}</label>
+                {{ form.table }}
+                {% if form.table.errors %}
+                <div class="text-danger small mt-1">
+                    {% for error in form.table.errors %}
+                    <p class="mb-0">❌ {{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Поле даты -->
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.date.id_for_label }}" class="form-label">{{ form.date.label }}</label>
+                {{ form.date }}
+                {% if form.date.errors %}
+                <div class="text-danger small mt-1">
+                    {% for error in form.date.errors %}
+                    <p class="mb-0">❌ {{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Поле времени -->
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.time.id_for_label }}" class="form-label">{{ form.time.label }}</label>
+                {{ form.time }}
+                {% if form.time.errors %}
+                <div class="text-danger small mt-1">
+                    {% for error in form.time.errors %}
+                    <p class="mb-0">❌ {{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="form-text">Ресторан работает с 12:00 до 23:00</div>
+            </div>
+
+            <!-- Поле продолжительности -->
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.duration.id_for_label }}" class="form-label">{{ form.duration.label }}</label>
+                {{ form.duration }}
+                {% if form.duration.errors %}
+                <div class="text-danger small mt-1">
+                    {% for error in form.duration.errors %}
+                    <p class="mb-0">❌ {{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="form-text duration-help text-muted">От 1 до 6 часов</div>
+            </div>
+
+            <!-- Поле количества гостей -->
+            <div class="col-md-6 mb-3">
+                <label for="{{ form.guests.id_for_label }}" class="form-label">{{ form.guests.label }}</label>
+                {{ form.guests }}
+                {% if form.guests.errors %}
+                <div class="text-danger small mt-1">
+                    {% for error in form.guests.errors %}
+                    <p class="mb-0">❌ {{ error }}</p>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                <div class="form-text">От 1 до 10 гостей</div>
+            </div>
+        </div>
+
+        <!-- Особые пожелания -->
+        <div class="mb-3">
+            <label for="{{ form.special_requests.id_for_label }}" class="form-label">{{ form.special_requests.label }}</label>
+            {{ form.special_requests }}
+            {% if form.special_requests.errors %}
+            <div class="text-danger small mt-1">
+                {% for error in form.special_requests.errors %}
+                <p class="mb-0">❌ {{ error }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary">Забронировать</button>
+        <a href="{% url 'profile' %}" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+
+<script>
+// JavaScript код для динамической валидации
+document.addEventListener('DOMContentLoaded', function() {
+    const timeInput = document.getElementById('{{ form.time.id_for_label }}');
+    const durationInput = document.getElementById('duration-input');
+    const durationHelp = document.querySelector('.duration-help');
+
+    function updateDurationValidation() {
+        const timeValue = timeInput.value;
+
+        if (!timeValue) {
+            durationHelp.textContent = 'От 1 до 6 часов';
+            durationHelp.className = 'form-text duration-help text-muted';
+            durationInput.max = 6;
+            durationInput.min = 1;
+            return;
+        }
+
+        const [hours, minutes] = timeValue.split(':').map(Number);
+        const bookingTime = new Date();
+        bookingTime.setHours(hours, minutes, 0, 0);
+
+        const closingTime = new Date();
+        closingTime.setHours(23, 0, 0, 0);
+
+        const maxDurationMs = closingTime - bookingTime;
+        const maxDurationHours = Math.floor(maxDurationMs / (1000 * 60 * 60));
+        const maxDurationMinutes = Math.floor((maxDurationMs % (1000 * 60 * 60)) / (1000 * 60));
+
+        if (maxDurationHours <= 0) {
+            durationHelp.textContent = '❌ Ресторан закрывается в 23:00. Выберите более раннее время.';
+            durationHelp.className = 'form-text duration-help text-danger';
+            durationInput.max = 0;
+            durationInput.value = '';
+            durationInput.disabled = true;
+        } else {
+            const maxAllowed = Math.min(maxDurationHours, 6);
+            durationInput.disabled = false;
+            durationInput.max = maxAllowed;
+            durationInput.min = 1;
+
+            let helpText = `✅ Максимальная продолжительность: ${maxAllowed} `;
+            helpText += maxAllowed === 1 ? 'час' : (maxAllowed >= 2 && maxAllowed <= 4 ? 'часа' : 'часов');
+
+            if (maxDurationMinutes > 0 && maxAllowed < 6) {
+                helpText += ` ${maxDurationMinutes} `;
+                helpText += maxDurationMinutes === 1 ? 'минута' : (maxDurationMinutes >= 2 && maxDurationMinutes <= 4 ? 'минуты' : 'минут');
+            }
+
+            helpText += ' (до 23:00)';
+            durationHelp.textContent = helpText;
+            durationHelp.className = 'form-text duration-help text-success';
+
+            const currentValue = parseInt(durationInput.value) || 2;
+            if (currentValue > maxAllowed) {
+                durationInput.value = maxAllowed;
+            }
+        }
+    }
+
+    timeInput.addEventListener('change', updateDurationValidation);
+    timeInput.addEventListener('input', updateDurationValidation);
+    updateDurationValidation();
+});
+</script>
+
+<style>
+.duration-help {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+.text-success { color: #198754 !important; }
+.text-danger { color: #dc3545 !important; }
+.text-muted { color: #6c757d !important; }
+</style>
+{% endblock %}
