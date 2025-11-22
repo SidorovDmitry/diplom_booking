@@ -21,7 +21,7 @@ def register(request):
             user = form.save()  # Пользователь сохранён, is_active=False
 
             try:
-                # Отправляем письмо асинхронно
+                # Отправляем письмо асинхронно через Celery
                 send_activation_email_task.delay(
                     user_id=user.id,
                     site_domain=request.get_host()
@@ -29,7 +29,7 @@ def register(request):
                 messages.success(request,
                     'Регистрация прошла успешно! Пожалуйста, проверьте вашу почту для подтверждения аккаунта.')
             except Exception as e:
-                # Если Celery не работает, показываем сообщение об ошибке
+                # Если Celery недоступен, логируем ошибку и информируем пользователя
                 messages.error(request,
                     'Регистрация прошла успешно, но возникла проблема с отправкой письма. Пожалуйста, свяжитесь с поддержкой.')
                 # Логируем ошибку
@@ -100,8 +100,21 @@ def profile_edit(request):
 
 
 class CustomPasswordChangeView(PasswordChangeView):
+    """
+    Кастомное представление для смены пароля.
+
+    Наследуется от стандартного PasswordChangeView.
+    Использует собственный шаблон и URL-адрес для перехода после успешной смены.
+    """
     template_name = 'registration/password_change.html'
     success_url = reverse_lazy('password_change_done')
 
+
 class CustomPasswordChangeDoneView(PasswordChangeDoneView):
+    """
+    Кастомное представление, отображаемое после успешной смены пароля.
+
+    Наследуется от стандартного PasswordChangeDoneView.
+    Использует собственный шаблон.
+    """
     template_name = 'registration/password_change_done.html'

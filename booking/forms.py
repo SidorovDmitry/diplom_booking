@@ -5,6 +5,8 @@ from datetime import date, time, datetime, timedelta
 
 
 class BookingForm(forms.ModelForm):
+    """ Форма для бронирования столика в ресторане. """
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         # Фильтруем только доступные столики
@@ -19,6 +21,9 @@ class BookingForm(forms.ModelForm):
                 field.widget.attrs['class'] += ' form-control'
 
     class Meta:
+        """ Мета-класс формы.
+            Определяет модель, поля, виджеты и метки для отображения в интерфейсе.
+        """
         model = Booking
         fields = ['table', 'date', 'time', 'duration', 'guests', 'special_requests']
         widgets = {

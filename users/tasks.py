@@ -103,12 +103,7 @@ def send_activation_email_task(self, user_id: int, site_domain: str):
     """
     Асинхронно отправляет письмо с ссылкой для активации аккаунта.
 
-    Args:
-        user_id (int): Идентификатор пользователя.
-        site_domain (str): Домен сайта (например, 'example.com' или 'localhost:8000').
 
-    Returns:
-        bool: True, если письмо отправлено успешно, иначе False.
     """
     # Валидация домена
     is_valid, error_msg = _validate_site_domain(site_domain)

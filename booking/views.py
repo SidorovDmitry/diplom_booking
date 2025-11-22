@@ -24,10 +24,13 @@ def about(request):
 
 
 def about_view(request):
+    """ Отображает страницу "О ресторане" с интерактивной картой.
+        Добавляет в контекст шаблона ключ API Яндекс.Карт для отображения карты. """
     context = {
         'YANDEX_MAPS_API_KEY': settings.YANDEX_MAPS_API_KEY,
     }
     return render(request, 'about.html', context)
+
 
 @login_required
 def booking_view(request):
@@ -50,14 +53,14 @@ def booking_view(request):
             except Exception as e:
                 messages.error(request, f'Произошла ошибка при создании бронирования: {str(e)}')
                 logger.error(f"Ошибка при создании бронирования: {e}")
-        else:
-            # Не показываем общее сообщение, ошибки будут отображены в форме
-            pass
+        # else: Ошибки формы будут отображены на странице
     else:
         form = BookingForm()
 
+    # Подготовка данных для отображения доступных столиков
     available_tables = Table.objects.filter(is_available=True).select_related()
 
+    # Группировка столиков по расположению для удобного отображения в шаблоне
     tables_by_location = {}
     for table in available_tables:
         location = table.get_location_display()
@@ -79,7 +82,7 @@ def edit_booking(request, booking_id):
     """
     booking = get_object_or_404(Booking, id=booking_id, user=request.user)
 
-    # Проверяем, можно ли редактировать бронирование
+    # Проверка возможности редактирования согласно бизнес-правилам
     if not booking.can_be_edited():
         messages.error(request, 'Это бронирование нельзя редактировать')
         return redirect('profile')

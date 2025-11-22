@@ -4,6 +4,12 @@ from .validators import validate_phone_number
 
 
 class Profile(models.Model):
+    """ Модель дополнительного профиля пользователя.
+
+    Хранит персональные данные, которые не входят в стандартную модель User Django.
+    Связана с моделью User через OneToOneField, что обеспечивает уникальность профиля
+    для каждого пользователя. """
+
     user = models.OneToOneField(
         User,
         on_delete=models.CASCADE,

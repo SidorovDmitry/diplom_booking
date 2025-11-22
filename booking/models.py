@@ -37,15 +37,28 @@ class BookingManager(models.Manager):
 
 
 class Table(models.Model):
+    """ Модель, представляющая столик в ресторане. """
+
     TABLE_TYPES = [
         ('standard', 'Стандарт'),
         ('vip', 'VIP'),
         ('outdoor', 'Эконом'),
     ]
+    """Список допустимых типов столиков."""
 
     number = models.IntegerField(unique=True, verbose_name='Номер столика')
+    """Уникальный номер столика."""
+
     capacity = models.IntegerField(verbose_name='Вместимость')
-    table_type = models.CharField(max_length=20, choices=TABLE_TYPES, verbose_name='Тип столика')
+    """Максимальное количество гостей, которое может вместить столик."""
+
+    table_type = models.CharField(
+        max_length=20,
+        choices=TABLE_TYPES,
+        verbose_name='Тип столика'
+    )
+    """Тип столика: стандарт, VIP или эконом."""
+
     is_available = models.BooleanField(default=True, verbose_name='Доступен')
     description = models.TextField(blank=True, verbose_name='Описание')
     location = models.CharField(
@@ -68,6 +81,8 @@ class Table(models.Model):
 
 
 class Booking(models.Model):
+    """ Модель, представляющая бронирование столика."""
+
     STATUS_CHOICES = [
         ('pending', 'Ожидание'),
         ('confirmed', 'Подтверждено'),
@@ -104,14 +119,14 @@ class Booking(models.Model):
         return f"Бронирование #{self.id} - {self.user.username} - {self.date}"
 
     def is_expired(self):
-        """Проверяет, истекло ли время бронирования"""
+        """Проверяет, истекло ли время бронирования. """
+
         booking_datetime = datetime.combine(self.date, self.time)
         return booking_datetime < timezone.now().replace(tzinfo=None)
 
     def can_be_edited(self):
-        """
-        Проверяет, можно ли редактировать бронирование
-        """
+        """ Проверяет, можно ли редактировать бронирование"""
+
         # Нельзя редактировать отмененные, завершенные или просроченные бронирования
         if self.status in ['cancelled', 'completed'] or self.is_expired():
             return False
@@ -124,9 +139,8 @@ class Booking(models.Model):
         return time_until_booking.total_seconds() > 7200  # 2 часа в секундах
 
     def can_be_cancelled(self):
-        """
-        Проверяет, можно ли отменить бронирование
-        """
+        """ Проверяет, можно ли отменить бронирование """
+
         if self.status in ['cancelled', 'completed'] or self.is_expired():
             return False
 
@@ -138,14 +152,17 @@ class Booking(models.Model):
 
     def get_booking_datetime(self):
         """Возвращает datetime объекта бронирования"""
+
         return datetime.combine(self.date, self.time)
 
     def get_end_datetime(self):
         """Возвращает datetime окончания бронирования"""
+
         return self.get_booking_datetime() + timedelta(hours=self.duration)
 
     def time_until_booking(self):
         """Возвращает время до начала бронирования"""
+
         if self.is_expired():
             return "Время истекло"
 

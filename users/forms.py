@@ -10,18 +10,26 @@ def clean_phone_number(phone):
     """Валидация и нормализация номера телефона"""
     if not phone:
         return phone
-    # Очищаем от лишних символов
+    # Очищаем от всех нецифровых символов
     cleaned = re.sub(r'\D', '', phone)
-    # Проверяем формат: 11 цифр, начинается с 7 или 8
+    # Проверяем, что номер состоит из 11 цифр и начинается с 7 или 8
     if not re.match(r'^[78]\d{10}$', cleaned):
         raise ValidationError('Введите корректный номер телефона (например, +79991234567).')
-    # Приводим к формату +7
+    # Заменяем ведущую 8 на 7
     if cleaned.startswith('8'):
         cleaned = '7' + cleaned[1:]
     return f'+{cleaned}'
 
 
 class UserRegisterForm(UserCreationForm):
+    """
+    Форма регистрации нового пользователя.
+
+    Собирает и валидирует данные для создания нового аккаунта.
+    Автоматически деактивирует пользователя до подтверждения email.
+    """
+
+    # Поля формы с настройками визуального отображения
     email = forms.EmailField(
         required=True,
         label='Email',
@@ -76,6 +84,7 @@ class UserRegisterForm(UserCreationForm):
         return email
 
     def clean_phone(self):
+        """ Валидирует и нормализует номер телефона. """
         phone = self.cleaned_data.get('phone')
         return clean_phone_number(phone)
 
