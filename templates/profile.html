@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="display-5 fw-bold">Личный кабинет</h1>
+                <!-- Убрал кнопку из шапки -->
+            </div>
+
+            <!-- User Info Cards -->
+            <div class="row mb-4">
+                <!-- Profile Info -->
+                <div class="col-md-6 mb-3">
+                    <div class="card bg-primary text-white h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5 class="card-title">👋 Добро пожаловать, {{ user.username }}!</h5>
+                                    <p class="card-text mb-1">
+                                        <i class="fas fa-user me-2"></i>
+                                        {% if user.first_name or user.last_name %}
+                                            {{ user.first_name }} {{ user.last_name }}
+                                        {% else %}
+                                            <span class="fst-italic">Имя не указано</span>
+                                        {% endif %}
+                                    </p>
+                                    <p class="card-text mb-1">
+                                        <i class="fas fa-envelope me-2"></i>
+                                        {% if user.email %}
+                                            {{ user.email }}
+                                        {% else %}
+                                            <span class="fst-italic">Email не указан</span>
+                                        {% endif %}
+                                    </p>
+                                    {% if user.profile.phone %}
+                                    <p class="card-text mb-1">
+                                        <i class="fas fa-phone me-2"></i>{{ user.profile.phone }}
+                                    </p>
+                                    {% endif %}
+                                    {% if user.profile.birth_date %}
+                                    <p class="card-text mb-1">
+                                        <i class="fas fa-birthday-cake me-2"></i>
+                                        {{ user.profile.birth_date|date:"d.m.Y" }}
+                                    </p>
+                                    {% endif %}
+                                </div>
+                                <div class="dropdown">
+                                    <button class="btn btn-light btn-sm dropdown-toggle" type="button"
+                                            data-bs-toggle="dropdown" aria-expanded="false">
+                                        <i class="fas fa-cog"></i>
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'profile_edit' %}">
+                                                <i class="fas fa-edit me-2"></i>Редактировать профиль
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'password_change' %}?next={% url 'profile' %}">
+                                                <i class="fas fa-key me-2"></i>Сменить пароль
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics -->
+                <div class="col-md-6 mb-3">
+                    <div class="card bg-success text-white h-100">
+                        <div class="card-body text-center">
+                            <h2 class="display-4 fw-bold">{{ active_bookings.count }}</h2>
+                            <p class="card-text">Активных бронирований</p>
+                            <a href="{% url 'booking' %}" class="btn btn-light btn-sm">
+                                <i class="fas fa-plus me-1"></i>Забронировать еще
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Profile Info if exists -->
+            {% if user.profile.preferences %}
+            <div class="card shadow mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-heart me-2"></i>Ваши предпочтения</h5>
+                </div>
+                <div class="card-body">
+                    <p class="mb-0">{{ user.profile.preferences }}</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Active Bookings -->
+            <div class="card shadow mb-5">
+                <div class="card-header bg-light">
+                    <h4 class="mb-0"><i class="fas fa-calendar-alt me-2"></i>Активные бронирования</h4>
+                </div>
+                <div class="card-body">
+                    {% if active_bookings %}
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Дата и время</th>
+                                    <th>Столик</th>
+                                    <th>Гостей</th>
+                                    <th>Статус</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for booking in active_bookings %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ booking.date|date:"d.m.Y" }}</strong><br>
+                                        <small class="text-muted">{{ booking.time|time:"H:i" }}</small>
+                                    </td>
+                                    <td>
+                                        №{{ booking.table.number }}<br>
+                                        <small class="text-muted">{{ booking.table.get_location_display }}</small>
+                                    </td>
+                                    <td>{{ booking.guests }}</td>
+                                    <td>
+                                        <span class="badge {% if booking.status == 'confirmed' %}bg-success{% else %}bg-warning{% endif %}">
+                                            {{ booking.get_status_display }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group btn-group-sm">
+                                            <a href="{% url 'booking_detail' booking.id %}" class="btn btn-outline-primary">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            {% if booking.can_be_edited %}
+                                            <a href="{% url 'edit_booking' booking.id %}" class="btn btn-outline-secondary">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            {% endif %}
+                                            {% if booking.can_be_cancelled %}
+                                            <a href="{% url 'cancel_booking' booking.id %}" class="btn btn-outline-danger"
+                                               onclick="return confirm('Вы уверены, что хотите отменить бронирование?')">
+                                                <i class="fas fa-times"></i>
+                                            </a>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-4">
+                        <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                        <p class="text-muted">У вас нет активных бронирований</p>
+                        <a href="{% url 'booking' %}" class="btn btn-primary">
+                            <i class="fas fa-plus me-1"></i>Забронировать столик
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Past Bookings -->
+            {% if past_bookings %}
+            <div class="card shadow">
+                <div class="card-header bg-light">
+                    <h4 class="mb-0"><i class="fas fa-history me-2"></i>История бронирований</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Дата и время</th>
+                                    <th>Столик</th>
+                                    <th>Гостей</th>
+                                    <th>Статус</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for booking in past_bookings %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ booking.date|date:"d.m.Y" }}</strong><br>
+                                        <small class="text-muted">{{ booking.time|time:"H:i" }}</small>
+                                    </td>
+                                    <td>№{{ booking.table.number }}</td>
+                                    <td>{{ booking.guests }}</td>
+                                    <td>
+                                        <span class="badge {% if booking.status == 'completed' %}bg-success{% else %}bg-secondary{% endif %}">
+                                            {{ booking.get_status_display }}
+                                        </span>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+<style>
+.card {
+    border: none;
+    border-radius: 10px;
+}
+
+.card-header {
+    border-radius: 10px 10px 0 0 !important;
+}
+
+.table th {
+    border-top: none;
+    font-weight: 600;
+    color: #495057;
+}
+
+.btn-group-sm > .btn {
+    border-radius: 5px;
+    margin: 0 2px;
+}
+
+.badge {
+    font-size: 0.75em;
+    padding: 0.4em 0.6em;
+}
+
+/* Стили для карточек профиля */
+.bg-primary {
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;
+}
+
+.bg-success {
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%) !important;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .btn-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .btn-group-sm > .btn {
+        margin: 1px 0;
+    }
+
+    .display-5 {
+        font-size: 2rem;
+    }
+}
+</style>
+{% endblock %}

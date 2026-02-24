@@ -1,0 +1,621 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}О ресторане "Рататуй" - Французская кухня в Чебоксары | Рататуй{% endblock %}
+{% block meta_description %}Ресторан "Рататуй" в Чебоксарах: французская кухня от шефа из Франции, уютная атмосфера, свежие фермерские продукты. Бронирование столиков онлайн.{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-10 mx-auto">
+            <!-- Заголовок -->
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-dark mb-3">О ресторане "Рататуй"</h1>
+                <p class="lead text-muted">Французская кухня с русской душой в сердце Чебоксар</p>
+            </div>
+
+            <!-- Основной блок -->
+            <div class="row mb-5 align-items-center">
+                <div class="col-md-6 mb-4">
+                    <div class="position-relative">
+                        <img src="{% static 'images/restaurant-history.jpg' %}"
+                             alt="Элегантный интерьер ресторана Рататуй в Чебоксарах с камином и живыми цветами"
+                             class="img-fluid rounded-3 shadow">
+                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-light text-dark fs-6 border">★ 4.9/5</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h2 class="fw-bold mb-4 text-dark">Наша философия</h2>
+                    <p class="fs-5 text-muted mb-4">Название "Рататуй" для нас — это не просто блюдо, а символ того, как простые, качественные ингредиенты, собранные с полей Чувашии, под руководством нашего шефа превращаются в настоящие французские шедевры.</p>
+
+                    <!-- История ресторана -->
+                    <div class="bg-light p-4 rounded-3 mb-4">
+                        <h5 class="fw-bold text-dark mb-2">Наша история</h5>
+                        <p class="text-muted mb-0">Основанный в 2018 году, "Рататуй" стал первым в Чебоксарах рестораном, предлагающим аутентичную французскую кухню. Мы начали с маленького зала на 15 столиков, а сегодня принимаем гостей в трех просторных залах.</p>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-seedling text-success fa-lg me-3"></i>
+                        <div>
+                            <h5 class="fw-bold mb-1 text-dark">Свежие продукты</h5>
+                            <p class="text-muted mb-0">Ежедневно получаем фермерские продукты от проверенных поставщиков Чувашии</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-3">
+                        <i class="fas fa-chef-hat text-dark fa-lg me-3"></i>
+                        <div>
+                            <h5 class="fw-bold mb-1 text-dark">Шеф-повар из Франции</h5>
+                            <p class="text-muted mb-0">Настоящие французские рецепты с адаптацией под местные вкусы</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center">
+                        <i class="fas fa-heart text-muted fa-lg me-3"></i>
+                        <div>
+                            <h5 class="fw-bold mb-1 text-dark">С заботой о гостях</h5>
+                            <p class="text-muted mb-0">Индивидуальный подход к каждому посетителю и особое внимание к деталям</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Галерея ресторана -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold text-center mb-4 text-dark">📸 Галерея ресторана</h2>
+                    <div class="row g-3" id="restaurantGallery">
+                        <div class="col-md-4">
+                            <img src="{% static 'images/XL.jpg' %}"
+                                 alt="Интерьер основного зала ресторана Рататуй с элегантными столиками и камином"
+                                 class="img-fluid rounded shadow-sm gallery-img" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-src="{% static 'images/XL.jpg' %}">
+                        </div>
+                        <div class="col-md-4">
+                            <img src="{% static 'images/VIP.jpg' %}"
+                                 alt="VIP зона ресторана Рататуй с приватными столиками для особых мероприятий"
+                                 class="img-fluid rounded shadow-sm gallery-img" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-src="{% static 'images/VIP.jpg' %}">
+                        </div>
+                        <div class="col-md-4">
+                            <img src="{% static 'images/bar.jpg' %}"
+                                 alt="Барная стойка ресторана Рататуй с широким ассортиментом французских вин и коктейлей"
+                                 class="img-fluid rounded shadow-sm gallery-img" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-src="{% static 'images/bar.jpg' %}">
+                        </div>
+                        <div class="col-md-6">
+                            <img src="{% static 'images/kitchen.jpg' %}"
+                                 alt="Приготовление блюд на современной кухне ресторана Рататуй шеф-поваром Пьером Дюпоном"
+                                 class="img-fluid rounded shadow-sm gallery-img" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-src="{% static 'images/kitchen.jpg' %}">
+                        </div>
+                        <div class="col-md-6">
+                            <img src="{% static 'images/veranda.jpg' %}"
+                                 alt="Веранда ресторана Рататуй с панорамными окнами и видом на город Чебоксары"
+                                 class="img-fluid rounded shadow-sm gallery-img" data-bs-toggle="modal" data-bs-target="#galleryModal" data-bs-src="{% static 'images/veranda.jpg' %}">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Награды и премии -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold text-center mb-4 text-dark">🏆 Наши награды и достижения</h2>
+                    <div class="row g-4">
+                        <div class="col-md-3">
+                            <div class="card h-100 border-0 shadow-sm bg-light">
+                                <div class="card-body p-4 text-center">
+                                    <i class="fas fa-award fa-2x text-muted mb-3"></i>
+                                    <h5 class="fw-bold text-dark">Лучший ресторан 2024</h5>
+                                    <p class="text-muted small mb-0">Премия "Гастрономическое искусство Чувашии"</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100 border-0 shadow-sm bg-light">
+                                <div class="card-body p-4 text-center">
+                                    <i class="fas fa-medal fa-2x text-muted mb-3"></i>
+                                    <h5 class="fw-bold text-dark">Высшая оценка качества</h5>
+                                    <p class="text-muted small mb-0">Экспертный совет "Ресторанного гида России"</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100 border-0 shadow-sm bg-light">
+                                <div class="card-body p-4 text-center">
+                                    <i class="fas fa-trophy fa-2x text-muted mb-3"></i>
+                                    <h5 class="fw-bold text-dark">Винная карта года</h5>
+                                    <p class="text-muted small mb-0">Лучшая подборка французских вин в регионе</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card h-100 border-0 shadow-sm bg-light">
+                                <div class="card-body p-4 text-center">
+                                    <i class="fas fa-star fa-2x text-muted mb-3"></i>
+                                    <h5 class="fw-bold text-dark">Сервис 5 звезд</h5>
+                                    <p class="text-muted small mb-0">Награда за безупречный сервис от гостей</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Наша команда -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold text-center mb-4 text-dark">👨‍🍳 Наша команда</h2>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm text-center team-card">
+                                <div class="card-body p-4">
+                                    <div class="team-avatar mb-3">
+                                        <img src="{% static 'images/chef.jpg' %}"
+                                             alt="Шеф-повар Пьер Дюпон готовит блюдо на кухне ресторана Рататуй" class="rounded-circle img-fluid">
+                                    </div>
+                                    <h4 class="fw-bold text-dark">Пьер Дюпон</h4>
+                                    <p class="text-muted fw-bold">Шеф-повар</p>
+                                    <p class="text-muted small">Выпускник Le Cordon Bleu (Париж). 15 лет опыта в мишленовских ресторанах Франции. Специализируется на адаптации французских рецептов под местные продукты.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm text-center team-card">
+                                <div class="card-body p-4">
+                                    <div class="team-avatar mb-3">
+                                        <img src="{% static 'images/sommelie.jpg' %}"
+                                             alt="Сомелье Анна Смирнова дегустирует вино в ресторане Рататуй" class="rounded-circle img-fluid">
+                                    </div>
+                                    <h4 class="fw-bold text-dark">Анна Смирнова</h4>
+                                    <p class="text-muted fw-bold">Сомелье</p>
+                                    <p class="text-muted small">Сертифицированный сомелье международного класса. Эксперт по французским винам. Проводит еженедельные винные дегустации для гостей ресторана.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm text-center team-card">
+                                <div class="card-body p-4">
+                                    <div class="team-avatar mb-3">
+                                        <img src="{% static 'images/manager.jpg' %}"
+                                             alt="Управляющий Мария Иванова в зале ресторана Рататуй" class="rounded-circle img-fluid">
+                                    </div>
+                                    <h4 class="fw-bold text-dark">Мария Иванова</h4>
+                                    <p class="text-muted fw-bold">Управляющий</p>
+                                    <p class="text-muted small">Опыт в ресторанном бизнесе более 10 лет. Создает уютную атмосферу для гостей. Курирует организацию мероприятий и банкетов.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Дополнительные члены команды -->
+                    <div class="row g-4 mt-3">
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light shadow-sm">
+                                <div class="card-body p-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-3 text-center">
+                                            <img src="{% static 'images/pastry_chef.jpg' %}"
+                                                 alt="Кондитер Ольга Петрова украшает десерт в ресторане Рататуй" class="rounded-circle img-fluid">
+                                        </div>
+                                        <div class="col-9">
+                                            <h5 class="fw-bold text-dark mb-1">Ольга Петрова</h5>
+                                            <p class="text-muted fw-bold mb-1">Кондитер</p>
+                                            <p class="text-muted small mb-0">Автор знаменитых десертов ресторана. Специализация - французская выпечка. Проходила стажировку в парижских кондитерских.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card border-0 bg-light shadow-sm">
+                                <div class="card-body p-4">
+                                    <div class="row align-items-center">
+                                        <div class="col-3 text-center">
+                                            <img src="{% static 'images/bartender.jpg' %}"
+                                                 alt="Бармен Алексей Комаров готовит коктейль в баре ресторана Рататуй" class="rounded-circle img-fluid">
+                                        </div>
+                                        <div class="col-9">
+                                            <h5 class="fw-bold text-dark mb-1">Алексей Комаров</h5>
+                                            <p class="text-muted fw-bold mb-1">Бармен</p>
+                                            <p class="text-muted small mb-0">Создатель авторских коктейлей. Победитель международных барменских конкурсов. Специализируется на коктейлях с французскими ликерами.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Яндекс Карта -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold text-center mb-4 text-dark">
+                        <i class="fas fa-map-marker-alt text-danger me-2"></i>Мы на карте
+                    </h2>
+
+                    <div class="card border-0 shadow-sm mb-3">
+                        <div class="card-body p-0">
+                            <div id="map" style="height: 400px; border-radius: 12px 12px 0 0;"></div>
+                        </div>
+                        <div class="card-footer bg-light">
+                            <div class="row align-items-center">
+                                <div class="col-md-8">
+                                    <h6 class="fw-bold mb-1">Ресторан "Рататуй"</h6>
+                                    <p class="text-muted mb-0">
+                                        <i class="fas fa-map-marker-alt text-danger me-1"></i>
+                                        г. Чебоксары, ул. Красина, 14
+                                    </p>
+                                </div>
+                                <div class="col-md-4 text-md-end">
+                                    <a href="https://yandex.ru/maps/?rtext=~56.150233,47.222818&amp;rtt=auto"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="btn btn-outline-dark btn-sm">
+                                        <i class="fas fa-directions me-1"></i>Построить маршрут
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Дополнительная информация -->
+                    <div class="row text-center mt-3">
+                        <div class="col-md-4 mb-2">
+                            <div class="d-flex align-items-center justify-content-center">
+                                <i class="fas fa-car text-primary me-2"></i>
+                                <span class="text-muted">Бесплатная парковка у ресторана</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <div class="d-flex align-items-center justify-content-center">
+                                <i class="fas fa-bus text-success me-2"></i>
+                                <span class="text-muted">Остановка "Ул. Красина" (50 метров)</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <div class="d-flex align-items-center justify-content-center">
+                                <i class="fas fa-walking text-info me-2"></i>
+                                <span class="text-muted">5 минут пешком от набережной</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Наши залы -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <h2 class="fw-bold text-center mb-4 text-dark">🏛️ Наши залы и зоны</h2>
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm hover-card">
+                                <div class="card-body text-center p-4">
+                                    <div class="mb-3">
+                                        <i class="fas fa-theater-masks fa-2x text-muted"></i>
+                                    </div>
+                                    <h4 class="card-title fw-bold text-dark">Основной зал</h4>
+                                    <p class="card-text text-muted">Уютная атмосфера с камином и живой музыкой по вечерам. Идеально для романтических ужинов и семейных праздников. Элегантный интерьер в стиле французского Прованса.</p>
+                                    <div class="mt-3">
+                                        <small class="text-muted"><i class="fas fa-users me-1"></i>До 50 гостей</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm hover-card">
+                                <div class="card-body text-center p-4">
+                                    <div class="mb-3">
+                                        <i class="fas fa-leaf fa-2x text-muted"></i>
+                                    </div>
+                                    <h4 class="card-title fw-bold text-dark">Веранда</h4>
+                                    <p class="card-text text-muted">Светлое пространство с панорамными окнами и видом на город. Для бизнес-ланчей и дневных встреч. Естественное освещение и уютная атмосфера в течение всего дня.</p>
+                                    <div class="mt-3">
+                                        <small class="text-muted"><i class="fas fa-users me-1"></i>До 30 гостей</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-0 shadow-sm hover-card">
+                                <div class="card-body text-center p-4">
+                                    <div class="mb-3">
+                                        <i class="fas fa-crown fa-2x text-muted"></i>
+                                    </div>
+                                    <h4 class="card-title fw-bold text-dark">VIP-зона</h4>
+                                    <p class="card-text text-muted">Отдельный зал с эксклюзивным обслуживанием. Для деловых встреч, мероприятий и особых случаев. Полная конфиденциальность и индивидуальное меню.</p>
+                                    <div class="mt-3">
+                                        <small class="text-muted"><i class="fas fa-users me-1"></i>До 15 гостей</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Часы работы и контакты -->
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h3 class="fw-bold mb-4 text-dark">🕒 Часы работы</h3>
+                            <div class="text-center mb-4">
+                                <div class="display-6 fw-bold text-dark">12:00 - 23:00</div>
+                                <p class="text-muted mb-0">Ежедневно без выходных</p>
+                            </div>
+
+                            <div class="alert alert-light border mt-3">
+                                <i class="fas fa-info-circle me-2 text-muted"></i>
+                                <strong>Бронирование столиков</strong> доступно ежедневно с 10:00 до 22:00
+                            </div>
+
+                            <div class="mt-4">
+                                <h5 class="fw-bold text-dark">Особые мероприятия:</h5>
+                                <ul class="list-unstyled text-muted">
+                                    <li><i class="fas fa-music me-2"></i>Живая музыка: Пт-Сб 19:00-22:00</li>
+                                    <li><i class="fas fa-utensils me-2"></i>Воскресный бранч: Сб-Вс 12:00-16:00</li>
+                                    <li><i class="fas fa-glass-cheers me-2"></i>Винные дегустации: Каждая среда в 19:30</li>
+                                    <li><i class="fas fa-child me-2"></i>Кулинарные мастер-классы: По субботам</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 mb-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h3 class="fw-bold mb-4 text-dark">📍 Контакты</h3>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-map-marker-alt fa-lg me-3 text-muted"></i>
+                                <div>
+                                    <p class="mb-0 fw-bold text-dark">г. Чебоксары, ул. Красина, 14</p>
+                                    <small class="text-muted">Центральный район, рядом с набережной</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-phone fa-lg me-3 text-muted"></i>
+                                <div>
+                                    <a href="tel:+79276687320" class="text-dark text-decoration-none fw-bold">+7 (927) 668-73-20</a>
+                                    <small class="text-muted d-block">Для бронирования и вопросов</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-4">
+                                <i class="fas fa-envelope fa-lg me-3 text-muted"></i>
+                                <div>
+                                    <a href="mailto:387320@protonmail.com" class="text-dark text-decoration-none fw-bold">387320@protonmail.com</a>
+                                    <small class="text-muted d-block">Для сотрудничества и мероприятий</small>
+                                </div>
+                            </div>
+
+                            <div class="mt-4">
+                                <a href="{% url 'booking' %}" class="btn btn-dark btn-lg w-100 mb-2">
+                                    <i class="fas fa-calendar-plus me-2"></i>Забронировать столик
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для галереи -->
+<div class="modal fade" id="galleryModal" tabindex="-1" aria-labelledby="galleryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center p-0">
+                <img id="modalImage" src="" alt="" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.hover-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08) !important;
+}
+
+.gallery-img {
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.gallery-img:hover {
+    transform: scale(1.02);
+}
+
+.team-avatar img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border: 3px solid #f8f9fa;
+}
+
+.team-card {
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-2px);
+}
+
+.bg-light {
+    background-color: #f8f9fa !important;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.display-4 {
+    color: #212529;
+}
+
+.text-dark {
+    color: #212529 !important;
+}
+
+.btn-dark {
+    background-color: #212529;
+    border-color: #212529;
+}
+
+.btn-dark:hover {
+    background-color: #000;
+    border-color: #000;
+}
+
+/* Стили для Яндекс карты */
+#map {
+    width: 100%;
+}
+
+/* Анимация появления элементов */
+.fade-in {
+    animation: fadeIn 0.8s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Яндекс Карты -->
+<script src="https://api-maps.yandex.ru/2.1/?apikey={{ YANDEX_MAPS_API_KEY }}&lang=ru_RU" type="text/javascript"></script>
+<script type="text/javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        // Координаты ресторана "Рататуй" в Чебоксарах (ул. Красина, 14)
+        const restaurantCoords = [56.1466, 47.2500];
+
+        ymaps.ready(init);
+
+        function init() {
+            var myMap = new ymaps.Map("map", {
+                center: restaurantCoords,
+                zoom: 16,
+                controls: ['zoomControl', 'fullscreenControl']
+            });
+
+            // Создаем метку
+            var myPlacemark = new ymaps.Placemark(restaurantCoords, {
+                balloonContentHeader: 'Ресторан "Рататуй"',
+                balloonContentBody: `
+                    <p><strong>Адрес:</strong> ул. Красина, 14</p>
+                    <p><strong>Кухня:</strong> Французская</p>
+                    <p><strong>Часы работы:</strong> 12:00-23:00</p>
+                    <p><strong>Телефон:</strong> <a href="tel:+79276687320">+7 (927) 668-73-20</a></p>
+                `,
+                balloonContentFooter: '<a href="{% url 'booking' %}">Забронировать столик онлайн</a>',
+                hintContent: 'Ресторан "Рататуй"'
+            }, {
+                preset: 'islands#redFoodIcon',
+                iconColor: '#d00'
+            });
+
+            myMap.geoObjects.add(myPlacemark);
+
+            // Открываем балун при загрузке
+            myPlacemark.balloon.open();
+
+            // Добавляем поиск на карту
+            myMap.controls.add('searchControl');
+        }
+
+        // Lightbox функциональность для галереи
+        const galleryModal = document.getElementById('galleryModal');
+        const modalImage = document.getElementById('modalImage');
+
+        if (galleryModal) {
+            galleryModal.addEventListener('show.bs.modal', function (event) {
+                const button = event.relatedTarget;
+                const imageSrc = button.getAttribute('data-bs-src');
+                const imageAlt = button.getAttribute('alt');
+
+                modalImage.src = imageSrc;
+                modalImage.alt = imageAlt;
+            });
+        }
+
+        // Анимация появления элементов при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за карточками для анимации
+        document.querySelectorAll('.card, .display-4, .lead').forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
+
+<!-- Schema.org микроразметка -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Рататуй",
+  "description": "Французская кухня с русской душой в сердце Чебоксар. Ресторан предлагает аутентичную французскую кухню от шефа из Франции с использованием местных фермерских продуктов.",
+  "url": "{{ request.build_absolute_uri }}",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Красина, 14",
+    "addressLocality": "Чебоксары",
+    "addressRegion": "Чувашия",
+    "postalCode": "428000",
+    "addressCountry": "RU"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 56.1466,
+    "longitude": 47.2500
+  },
+  "telephone": "+79276687320",
+  "email": "387320@protonmail.com",
+  "openingHours": "Mo-Su 12:00-23:00",
+  "priceRange": "$$$",
+  "servesCuisine": "French cuisine",
+  "acceptsReservations": "True",
+  "image": [
+    "{% static 'images/restaurant-history.jpg' %}",
+    "{% static 'images/XL.jpg' %}",
+    "{% static 'images/VIP.jpg' %}"
+   ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "bestRating": "5",
+    "ratingCount": "150"
+  },
+  "founder": {
+    "@type": "Person",
+    "name": "Пьер Дюпон"
+  }
+}
+</script>
+{% endblock %}

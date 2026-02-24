@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-fluid px-0">
+    <!-- Hero Section -->
+    <section class="hero-section bg-dark text-white py-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">Добро пожаловать в ресторан "Рататуй"</h1>
+                    <p class="lead mb-4">Уютная атмосфера, изысканная кухня и безупречный сервис. Забронируйте столик онлайн и насладитесь незабываемым вечером.</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        {% if user.is_authenticated %}
+                            <a href="{% url 'booking' %}" class="btn btn-primary btn-lg">Забронировать столик</a>
+                        {% else %}
+                            <a href="{% url 'register' %}" class="btn btn-primary btn-lg">Зарегистрироваться</a>
+                            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg">Войти</a>
+                        {% endif %}
+                        <a href="{% url 'about' %}" class="btn btn-outline-light btn-lg">О ресторане</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col">
+                    <h2 class="fw-bold">Почему выбирают нас</h2>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-clock fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Онлайн бронирование</h5>
+                            <p class="card-text">Забронируйте столик в любое время за несколько кликов</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-utensils fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Разнообразное меню</h5>
+                            <p class="card-text">Европейская и авторская кухня от нашего шеф-повара</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Для любых мероприятий</h5>
+                            <p class="card-text">От романтического ужина до корпоративных мероприятий</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">Детали бронирования #{{ booking.id }}</h3>
+                </div>
+                <div class="card-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <h5>📅 Информация о бронировании</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>Дата:</strong> {{ booking.date }}</li>
+                                <li><strong>Время:</strong> {{ booking.time }}</li>
+                                <li><strong>Продолжительность:</strong> {{ booking.duration }} часа</li>
+                                <li><strong>Количество гостей:</strong> {{ booking.guests }}</li>
+                                <li><strong>Статус:</strong>
+                                    <span class="badge {% if booking.status == 'confirmed' %}bg-success{% elif booking.status == 'pending' %}bg-warning{% else %}bg-secondary{% endif %}">
+                                        {{ booking.get_status_display }}
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5>🍽️ Информация о столике</h5>
+                            <ul class="list-unstyled">
+                                <li><strong>Номер столика:</strong> {{ booking.table.number }}</li>
+                                <li><strong>Расположение:</strong> {{ booking.table.get_location_display }}</li>
+                                <li><strong>Тип:</strong> {{ booking.table.get_table_type_display }}</li>
+                                <li><strong>Вместимость:</strong> до {{ booking.table.capacity }} персон</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    {% if booking.special_requests %}
+                    <div class="mt-4">
+                        <h5>💬 Особые пожелания</h5>
+                        <p class="border rounded p-3 bg-light">{{ booking.special_requests }}</p>
+                    </div>
+                    {% endif %}
+
+                    <div class="mt-4">
+                        <h5>⏰ Время до окончания бронирования</h5>
+                        <p class="fs-5">{{ booking.time_until_booking }}</p>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-2 flex-wrap">
+                        <a href="{% url 'profile' %}" class="btn btn-secondary">Назад к списку</a>
+                        {% if booking.can_be_edited %}
+                        <a href="{% url 'edit_booking' booking.id %}" class="btn btn-primary">Изменить бронирование</a>
+                        {% endif %}
+                        {% if booking.can_be_cancelled %}
+                        <a href="{% url 'cancel_booking' booking.id %}" class="btn btn-danger"
+                           onclick="return confirm('Вы уверены, что хотите отменить бронирование?')">Отменить бронирование</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

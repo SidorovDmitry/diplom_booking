@@ -1,0 +1,20 @@
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 100px 0;
+}
+
+.table-card {
+    transition: transform 0.3s;
+}
+
+.table-card:hover {
+    transform: translateY(-5px);
+}
+
+.booking-status-pending { background-color: #fff3cd; }
+.booking-status-confirmed { background-color: #d1edff; }
+.booking-status-cancelled { background-color: #f8d7da; }
+.booking-status-completed { background-color: #d4edda; }
